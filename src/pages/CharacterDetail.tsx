@@ -7,11 +7,10 @@ import { Radar } from '../components/Radar';
 import { Reveal } from '../components/Reveal';
 import { FavButton } from './Characters';
 import { TravelLog } from '../components/TravelLog';
-import { useCharacterArt, ArtCredit, Headshot, Backdrop } from '../components/Art';
+import { Headshot, Backdrop } from '../components/Art';
 
 export default function CharacterDetail({ id }: { id: string }) {
   const c = characterById[id];
-  const art = useCharacterArt(c ?? characterById['iron-man'], 'poster');
   if (!c) return <div className="wrap pt-36"><h1 className="text-[64px]">Lost in the Void</h1><p className="text-mute">That character isn't in this codex yet. <a href="#characters">Back to all characters</a></p></div>;
   const link = (ids: string[]) => ids.filter(x => characterById[x]).map(x => characterById[x]);
   const films = c.films.map(f => titleById[f]).filter(Boolean).sort((a, b) => a.date.localeCompare(b.date));
@@ -28,17 +27,7 @@ export default function CharacterDetail({ id }: { id: string }) {
             <p className="text-[18px] text-mute max-w-[50ch]">{c.tagline}</p>
             <div className="flex items-center gap-3"><FavButton id={c.id} name={c.name} /><span className="text-mute text-[14px]">First appeared in <strong className="text-ink">{c.first.issue}</strong> ({c.first.year}) · Created by {c.creators}</span></div>
           </Reveal>
-          <Reveal delay={0.1} className="grid place-items-center">
-            {art ? (
-              <figure className="m-0 w-full max-w-[360px]">
-                <div className="relative rounded-[24px] overflow-hidden border border-line" style={{ boxShadow: `0 30px 80px -20px ${c.color}88` }}>
-                  <img src={art} alt={`${c.name}: official poster`} className="w-full aspect-[2/3] object-cover" />
-                  <div className="absolute right-3 bottom-3"><Emblem name={c.name} color={c.color} size={64} /></div>
-                </div>
-                <figcaption className="mt-2"><ArtCredit c={c} /></figcaption>
-              </figure>
-            ) : <div className="animate-[spin_40s_linear_infinite] motion-reduce:animate-none"><Emblem name={c.name} color={c.color} size={260} /></div>}
-          </Reveal>
+          <Reveal delay={0.1} className="grid place-items-center"><div className="animate-[spin_40s_linear_infinite] motion-reduce:animate-none"><Emblem name={c.name} color={c.color} size={260} /></div></Reveal>
         </div>
       </header>
       <div className="wrap grid gap-6 lg:grid-cols-[1.5fr_1fr]">
