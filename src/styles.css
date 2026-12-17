@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource/bebas-neue/400.css";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --color-ink: #f4ede6;
+  --color-mute: #b8aca3;
+  --color-ground: #0c0809;
+  --color-panel: #171012;
+  --color-line: #2c2023;
+  --color-red: #e23636;
+  --color-gold: #f2c14e;
+  --color-doom: #3fae6a;
+}
+
+:root { color-scheme: dark; }
+html { background: var(--color-ground); scroll-padding-top: 80px; }
+body { margin: 0; background: var(--color-ground); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+* { min-width: 0; }
+::selection { background: var(--color-red); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+a { color: inherit; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: 0.01em; line-height: 1.02; }
+
+.grain::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+@layer components {
+.btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; font-weight: 600; font-size: 15px; transition: transform .2s, background .2s, border-color .2s; cursor: pointer; text-decoration: none; }
+.btn:active { transform: scale(.97); }
+.btn-red { background: var(--color-red); color: #fff; }
+.btn-red:hover { background: #f04747; }
+.btn-ghost { border: 1px solid #ffffff2e; background: #ffffff0d; color: var(--color-ink); backdrop-filter: blur(8px); }
+.btn-ghost:hover { border-color: var(--color-gold); }
+.chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0 .85rem; border-radius: 999px; border: 1px solid var(--color-line); font-size: 14px; color: var(--color-mute); background: transparent; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--color-ink); color: var(--color-ground); border-color: var(--color-ink); }
+.panel { background: linear-gradient(180deg, #1b1214, #140e10); border: 1px solid var(--color-line); border-radius: 20px; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+.scroll-x { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.scroll-x > * { scroll-snap-align: start; flex: none; }
+
+}
+
+/* 2D fallback starfield */
+.stars2d { position: absolute; inset: 0; background:
+  radial-gradient(1px 1px at 10% 20%, #fff8, transparent), radial-gradient(1px 1px at 30% 80%, #fff6, transparent),
+  radial-gradient(1.5px 1.5px at 70% 30%, #fff9, transparent), radial-gradient(1px 1px at 85% 65%, #fff7, transparent),
+  radial-gradient(1px 1px at 50% 50%, #fff5, transparent), radial-gradient(1.5px 1.5px at 20% 60%, #fff8, transparent),
+  radial-gradient(ellipse at 50% 45%, #e2363633, transparent 60%), var(--color-ground);
+  background-size: 300px 300px, 400px 400px, 350px 350px, 500px 500px, 250px 250px, 450px 450px, 100% 100%, 100% 100%; }
+.portal2d { position: absolute; left: 50%; top: 45%; width: min(70vw, 520px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: conic-gradient(from 0deg, #f2c14e, #e23636, #7b1fa2, #1e88e5, #3fae6a, #f2c14e); mask: radial-gradient(circle, transparent 52%, #000 54%, #000 60%, transparent 66%);
+  filter: blur(2px) drop-shadow(0 0 30px #e23636); animation: spin 18s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+.tilt { transform-style: preserve-3d; transition: transform .25s ease-out; will-change: transform; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
