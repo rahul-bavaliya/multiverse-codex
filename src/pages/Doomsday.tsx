@@ -4,6 +4,8 @@ import { PageTitle, Reveal } from '../components/Reveal';
 import { Countdown } from './Home';
 import { readingOrders } from '../content/comics';
 import { titleById } from '../content/titles';
+import { Poster, Headshot } from '../components/Art';
+import { hasTmdb } from '../lib/tmdb';
 
 const cast: [string, string, string?][] = [
   ['Robert Downey Jr.', 'Victor von Doom', 'doctor-doom'], ['Chris Hemsworth', 'Thor', 'thor'], ['Anthony Mackie', 'Sam Wilson', 'falcon'],
@@ -52,8 +54,13 @@ export default function Doomsday() {
         <Reveal delay={0.1} className="grid place-items-center relative">
           <div className="relative grid place-items-center">
             <div className="absolute size-[min(80vw,420px)] rounded-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none" style={{ background: 'conic-gradient(from 0deg, transparent, #3fae6a66, transparent 30%, #3fae6a33, transparent 60%)' }} />
-            <Emblem name="Victor von Doom" color="#3fae6a" size={300} />
+            {hasTmdb
+              ? <div className="relative w-[min(70vw,300px)] rounded-[20px] overflow-hidden border border-doom/50" style={{ boxShadow: '0 30px 90px -20px #3fae6a99' }}>
+                  <Poster t={titleById['doomsday']} className="w-full aspect-[2/3] object-cover" />
+                </div>
+              : <Emblem name="Victor von Doom" color="#3fae6a" size={300} />}
           </div>
+          {hasTmdb && <p className="text-[12px] text-mute mt-2 mb-0">Official poster via TMDB.</p>}
           <a href="#c-doctor-doom" className="btn btn-ghost mt-4">Doctor Doom's full profile</a>
         </Reveal>
       </div>
@@ -63,7 +70,7 @@ export default function Doomsday() {
         <ul className="list-none m-0 p-0 grid gap-3 grid-cols-[repeat(auto-fill,minmax(min(100%,200px),1fr))] mt-6">
           {cast.map(([actor, role, id], i) => {
             const c = id ? characterById[id] : undefined;
-            const body = <><Emblem name={role} color={c?.color ?? '#3fae6a'} size={44} /><span className="min-w-0"><strong className="block truncate">{actor}</strong><span className="text-mute text-[14px]">{role}</span></span></>;
+            const body = <><Headshot name={actor} className="size-14" fallback={<Emblem name={role} color={c?.color ?? '#3fae6a'} size={44} />} /><span className="min-w-0"><strong className="block truncate">{actor}</strong><span className="text-mute text-[14px]">{role}</span></span></>;
             return (
               <Reveal key={actor} delay={(i % 4) * 0.04}>
                 <li>{c ? <a href={`#c-${c.id}`} className="panel flex items-center gap-3 p-3 no-underline hover:border-doom">{body}</a> : <div className="panel flex items-center gap-3 p-3">{body}</div>}</li>

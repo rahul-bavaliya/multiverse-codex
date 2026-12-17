@@ -37,8 +37,8 @@ export function Backdrop({ t, className = '' }: { t: Title; className?: string }
   return <img src={src} alt="" loading="lazy" className={className} />;
 }
 
-export function Headshot({ name }: { name: string }) {
+export function Headshot({ name, fallback = null, className = 'size-12' }: { name: string; fallback?: React.ReactNode; className?: string }) {
   const src = useAsync(() => tmdbPerson(name), [name]);
-  if (!hasTmdb || !src) return null;
-  return <img src={src} alt={name} loading="lazy" className="size-12 rounded-full object-cover border border-line shrink-0" />;
+  if (!hasTmdb || !src) return <>{fallback}</>;
+  return <img src={src} alt={name} loading="lazy" className={`${className} rounded-full object-cover object-top border border-line shrink-0`} />;
 }
